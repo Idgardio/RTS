@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://bhm8g1kqwtyib"]
+
+[ext_resource type="Script" path="res://Enemy.gd" id="1_i1p28"]
+[ext_resource type="Texture2D" uid="uid://bnc1l0qlt73ym" path="res://Assets/tile_0110.png" id="2_l37m4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ytq2r"]
+size = Vector2(16, 16)
+
+[node name="CharacterBody2D" type="CharacterBody2D"]
+script = ExtResource("1_i1p28")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_l37m4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_ytq2r")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]

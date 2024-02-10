@@ -1,0 +1,38 @@
+[gd_scene load_steps=6 format=3 uid="uid://dm07xtxdivaf8"]
+
+[ext_resource type="Script" path="res://Scripts/tower.gd" id="1_ogd7n"]
+[ext_resource type="Texture2D" uid="uid://ceu3vy2d7yana" path="res://Assets/tower.png" id="2_2imdm"]
+[ext_resource type="Texture2D" uid="uid://r7iqhfp3vra2" path="res://Assets/tile_0101.png" id="2_eq2ne"]
+[ext_resource type="Texture2D" uid="uid://b6agndb85rnw6" path="res://Assets/tile_0060.png" id="4_epbqo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sqi3g"]
+size = Vector2(34, 33)
+
+[node name="Tower" type="AnimatableBody2D"]
+script = ExtResource("1_ogd7n")
+
+[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="."]
+radius = 25.43
+
+[node name="Texture" type="Sprite2D" parent="."]
+texture = ExtResource("2_2imdm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_sqi3g")
+
+[node name="Selected" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(0, -22)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_eq2ne")
+
+[node name="Spawnpoint" type="Marker2D" parent="."]
+position = Vector2(0, 21)
+
+[node name="SpawnMove" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(-2, 41)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_epbqo")
+
+[node name="Tower" type="Node2D" parent="."]
