@@ -28,22 +28,23 @@ var target_max = 1
 var attack_target : CharacterBody2D
 
 
-func _unhandled_input(event):
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT:
-		if event.is_released():
-			if selected == true:
-				print(get_global_mouse_position())
-				move_to(get_global_mouse_position())
-
+# Move orders come from Selection.gd, which spreads a group into a formation.
 func move_to(tar):
 	target = tar
- 
-func _physics_process(delta):
+	# Request a path only when the order changes. Setting target_position
+	# every frame made Godot compute a new path every frame.
 	agent.target_position = target
+
+func _physics_process(delta):
 	if agent.is_navigation_finished():
 		return
 	var direction = global_position.direction_to(agent.get_next_path_position())
-	agent.set_velocity(direction.normalized() * speed * delta)
+	var desired_velocity = direction * speed * delta
+	if agent.avoidance_enabled:
+		agent.set_velocity(desired_velocity)
+	else:
+		# velocity_computed only fires with avoidance on; move directly otherwise.
+		_on_velocity_computed(desired_velocity)
 	if get_slide_collision_count() and move_timer.is_stopped():
 		move_timer.start()
 		last_distance_to_target = last_position.distance_to(target)
