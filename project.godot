@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="RTS"
-run/main_scene="res://Scenes/unit.tscn"
+run/main_scene="res://Scenes/Stage.tscn"
 config/features=PackedStringArray("4.2", "Forward Plus")
 config/icon="res://Assets/icon.svg"
 
@@ -20,6 +20,8 @@ config/icon="res://Assets/icon.svg"
 window/size/viewport_width=500
 window/size/viewport_height=500
 window/size/initial_position_type=0
+window/stretch/mode="disabled"
+window/stretch/aspect="keep"
 window/stretch/scale=1.5
 window/vsync/vsync_mode=0
 
