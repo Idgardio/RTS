@@ -8,9 +8,11 @@
 [ext_resource type="PackedScene" uid="uid://dm07xtxdivaf8" path="res://Scenes/tower.tscn" id="5_k5u6d"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_qjblo"]
-vertices = PackedVector2Array(229, 158, 32, 158, 32, 23, 229, 23)
-polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+vertices = PackedVector2Array(190, 90, 190, 37, 229, 23, 229, 158, 32, 23, 136, 37, 32, 158, 136, 90)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 2, 1, 5), PackedInt32Array(0, 3, 6, 7), PackedInt32Array(7, 6, 4, 5)])
 outlines = Array[PackedVector2Array]([PackedVector2Array(22, 168, 22, 13, 239, 13, 239, 168)])
+parsed_geometry_type = 1
+source_geometry_mode = 1
 source_geometry_group_name = &"navigation_polygon_source_group"
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mcl3h"]
@@ -174,7 +176,7 @@ position = Vector2(-64, -12)
 [node name="SelectDraw" type="Node2D" parent="."]
 script = ExtResource("4_gscuf")
 
-[node name="Tower" parent="." instance=ExtResource("5_k5u6d")]
+[node name="Tower" parent="." groups=["navigation_polygon_source_group"] instance=ExtResource("5_k5u6d")]
 position = Vector2(141, 50)
 
 [node name="Camera2D" type="Camera2D" parent="."]
